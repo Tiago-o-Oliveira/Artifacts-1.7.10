@@ -74,18 +74,23 @@ public final class Movement {
     }
 
     private static void umbrella(EntityLivingBase entity) {
-        if (ModItems.umbrella.isCosmetic() || entity.onGround || entity.motionY >= 0) return;
+        if (ModItems.umbrella.isCosmetic() || entity.onGround) return;
         if (entity.isInWater() && !(entity instanceof EntityPlayer && isSinking((EntityPlayer) entity))) return;
         ItemStack held = entity.getHeldItem();
         if (held == null || !(held.getItem() instanceof ItemUmbrella)) return;
-        if (entity instanceof EntityPlayer && ((EntityPlayer) entity).isUsingItem()
-            && held.getItemUseAction() == EnumAction.block) {
-            return;
+        if (entity instanceof EntityPlayer) {
+            EntityPlayer player = (EntityPlayer) entity;
+            if (player.capabilities.isFlying) return;
+            if (player.isUsingItem() && held.getItemUseAction() == EnumAction.block) return;
         }
-        if (entity instanceof EntityPlayer && ((EntityPlayer) entity).capabilities.isFlying) return;
-        // 1.16 lowers gravity from 0.08 to 0.01; gravity is applied after moving, so pre-compensate it
-        entity.motionY += 0.07;
+        // fall distance is tracked on the server, motion is simulated by the client for players
         entity.fallDistance = 0;
+        boolean simulates = entity instanceof EntityPlayer ? Artifacts.proxy.isLocalPlayer((EntityPlayer) entity)
+            : !entity.worldObj.isRemote;
+        if (simulates && entity.motionY < 0) {
+            // 1.16 lowers gravity from 0.08 to 0.01; gravity is applied after moving, so pre-compensate it
+            entity.motionY += 0.07;
+        }
     }
 
     // ------------------------------------------------------------------ aqua dashers

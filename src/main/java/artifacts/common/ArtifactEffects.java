@@ -233,6 +233,7 @@ public final class ArtifactEffects {
 
         // helium flamingo timer (both sides: the client needs it for the HUD and for ending the flight)
         if (data.flying) {
+            player.fallDistance = 0;
             if (!Equipped.has(player, ModItems.heliumFlamingo)) {
                 data.stopFlying();
             } else if (!player.isInsideOfMaterial(Material.water)) {
@@ -254,7 +255,7 @@ public final class ArtifactEffects {
             "artifacts:steadfast_spikes_knockback_resistance", 1, 0, Equipped.has(player, ModItems.steadfastSpikes));
         boolean heart = Equipped.has(player, ModItems.crystalHeart);
         if (setModifier(player, SharedMonsterAttributes.maxHealth, HEALTH_UUID, "artifacts:crystal_heart_health_bonus",
-            ModConfig.crystalHeartHealthBonus, 0, heart) && !heart && player.getHealth() > player.getMaxHealth()) {
+            ModConfig.crystalHeartHealthBonus, 0, heart, true) && !heart && player.getHealth() > player.getMaxHealth()) {
             player.setHealth(player.getMaxHealth());
         }
 
@@ -263,13 +264,18 @@ public final class ArtifactEffects {
     /** @return true if the modifier was added or removed. */
     private static boolean setModifier(EntityPlayer player, IAttribute attribute, UUID uuid, String name, double amount,
         int op, boolean active) {
+        return setModifier(player, attribute, uuid, name, amount, op, active, false);
+    }
+
+    private static boolean setModifier(EntityPlayer player, IAttribute attribute, UUID uuid, String name, double amount,
+        int op, boolean active, boolean saved) {
         IAttributeInstance inst = player.getEntityAttribute(attribute);
         if (inst == null) return false;
         AttributeModifier current = inst.getModifier(uuid);
         if (active) {
             if (current != null && current.getAmount() == amount) return false;
             if (current != null) inst.removeModifier(current);
-            inst.applyModifier(new AttributeModifier(uuid, name, amount, op).setSaved(false));
+            inst.applyModifier(new AttributeModifier(uuid, name, amount, op).setSaved(saved));
             return true;
         } else if (current != null) {
             inst.removeModifier(current);
