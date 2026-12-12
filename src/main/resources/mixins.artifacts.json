@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "artifacts.mixins",
+  "refmap": "mixins.artifacts.refmap.json",
+  "target": "@env(DEFAULT)",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [
+    "early.EntityLivingBaseAccessor",
+    "early.MixinChestGenHooks",
+    "early.MixinEnchantmentHelper",
+    "early.MixinEntityLivingBase",
+    "early.MixinEntityVillager",
+    "early.MixinWeightedRandomChestContent"
+  ],
+  "client": [
+    "client.MixinModelBiped",
+    "client.MixinRenderPlayer"
+  ],
+  "server": []
+}

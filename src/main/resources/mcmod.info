@@ -1,0 +1,21 @@
+{
+	"modListVersion": 2,
+	"modList": [{
+		"modid": "${modId}",
+		"name": "${modName}",
+		"description": "Adds artifacts: rare wearable items with special effects, found in chests, underground campsites and inside mimics. Worn in Baubles Expanded slots. Unofficial 1.7.10 backport of Artifacts by ochotonida.",
+		"version": "${modVersion}",
+		"mcversion": "${minecraftVersion}",
+		"url": "https://github.com/ochotonida/artifacts",
+		"updateUrl": "",
+		"authorList": ["ochotonida (original)", "1.7.10 backport"],
+		"credits": "Original Artifacts by ochotonida and contributors, MIT licensed. Integrates with GTNH Baubles Expanded.",
+		"logoFile": "",
+		"screenshots": [],
+		"parent": "",
+		"requiredMods": ["Baubles"],
+		"dependencies": [],
+		"dependants": [],
+		"useDependencyInformation": false
+	}]
+}

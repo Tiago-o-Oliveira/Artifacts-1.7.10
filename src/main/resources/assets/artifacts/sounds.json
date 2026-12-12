@@ -1,0 +1,8 @@
+{
+  "generic.pop": { "category": "player", "sounds": [ "minecraft:random/pop" ] },
+  "entity.mimic.close": { "category": "hostile", "sounds": [ "minecraft:random/chestclosed" ] },
+  "entity.mimic.open": { "category": "hostile", "sounds": [ "minecraft:random/chestopen" ] },
+  "entity.mimic.hurt": { "category": "hostile", "sounds": [ "artifacts:mimic/hurt1", "artifacts:mimic/hurt2", "artifacts:mimic/hurt3" ] },
+  "entity.mimic.death": { "category": "hostile", "sounds": [ "artifacts:mimic/death1", "artifacts:mimic/death2" ] },
+  "item.whoopee_cushion.fart": { "category": "player", "sounds": [ "artifacts:fart1", "artifacts:fart2" ] }
+}
