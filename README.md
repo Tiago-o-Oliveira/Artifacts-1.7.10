@@ -45,3 +45,9 @@ Uses the GTNH RetroFuturaGradle template: run `./gradlew build`. GitHub Actions 
 ## License
 
 MIT, the same as the original Artifacts (see `LICENSE`). The textures of the Twilight Forest artifacts are new; four of them are recoloured from Artifacts' own sprites.
+
+## Campsites and Lootr
+
+Campsite chests are filled through their own loot category, `artifacts:campsite`. With the Lootr port installed, they become per-player Lootr chests, and every player gets an independent campsite roll. With Lootr installed, campsites use only chests (no barrels), because Lootr converts chests only. Option: `campsite.lootrChests`.
+
+Campsite options in the `campsite` section of the config: `enabled`, `rarity` (one attempt per N chunks), `mimicChance` (chance a container is a mimic, default 0.3), `minY`/`maxY`, `oreChance`, `dimensions` and `biomeBlacklist`.

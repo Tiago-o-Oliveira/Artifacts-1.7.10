@@ -79,6 +79,7 @@ public class Artifacts {
             MinecraftForge.EVENT_BUS.register(artifacts.twilight.TwilightEffects.INSTANCE);
             FMLCommonHandler.instance().bus().register(artifacts.twilight.TwilightEffects.INSTANCE);
         }
+        artifacts.world.CampsiteLoot.registerCategory();
         GameRegistry.registerWorldGenerator(new CampsiteGenerator(), 0);
         proxy.init();
     }

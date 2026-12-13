@@ -44,6 +44,7 @@ public class CampsiteGenerator implements IWorldGenerator {
 
     private List<State> craftingStations, decorations, lanterns, ores;
     private Block barrel;
+    private static final boolean LOOTR = cpw.mods.fml.common.Loader.isModLoaded("lootr");
     private boolean initialized;
 
     private static Block efr(String name) {
@@ -191,7 +192,9 @@ public class CampsiteGenerator implements IWorldGenerator {
             world.spawnEntityInWorld(mimic);
             return;
         }
-        if (random.nextBoolean() || barrel == null) {
+        // Lootr only converts chests, so with Lootr installed every campsite container is a chest
+        boolean useBarrel = barrel != null && !(ModConfig.campsiteLootrChests && LOOTR) && !random.nextBoolean();
+        if (!useBarrel) {
             Block chest = Blocks.chest;
             boolean trapped = random.nextInt(5) == 0;
             if (trapped) chest = Blocks.trapped_chest;
@@ -226,7 +229,7 @@ public class CampsiteGenerator implements IWorldGenerator {
 
     private static void fill(World world, int x, int y, int z, Random random) {
         TileEntity te = world.getTileEntity(x, y, z);
-        if (te instanceof IInventory) CampsiteLoot.fill((IInventory) te, random);
+        if (te instanceof IInventory) CampsiteLoot.fillTagged((IInventory) te, random);
     }
 
     private void generateCraftingStation(World world, int[] p, Random random) {

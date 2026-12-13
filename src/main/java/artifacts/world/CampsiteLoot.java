@@ -8,6 +8,7 @@ import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.inventory.IInventory;
+import net.minecraft.inventory.InventoryBasic;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.WeightedRandomChestContent;
@@ -118,10 +119,53 @@ public final class CampsiteLoot {
         return b == Blocks.air ? null : b;
     }
 
-    /** Vanilla tables go through ChestGenHooks so other mods (and the artifact injection) see them. */
+    /**
+     * Vanilla tables go through ChestGenHooks so other mods (and the artifact injection) see them. They are rolled
+     * into a scratch inventory and copied over, so Lootr does not mistake the campsite chest for a stronghold or
+     * dungeon chest (it tags a chest by the last category that filled it).
+     */
     private static void vanilla(IInventory inv, Random rand, String category) {
-        WeightedRandomChestContent.generateChestContents(rand, ChestGenHooks.getItems(category, rand), inv,
+        InventoryBasic scratch = new InventoryBasic("artifacts", false, inv.getSizeInventory());
+        WeightedRandomChestContent.generateChestContents(rand, ChestGenHooks.getItems(category, rand), scratch,
             ChestGenHooks.getCount(category, rand));
+        for (int i = 0; i < scratch.getSizeInventory(); i++) {
+            ItemStack s = scratch.getStackInSlot(i);
+            if (s == null) continue;
+            if (inv.getStackInSlot(i) == null) inv.setInventorySlotContents(i, s);
+            else put(inv, rand, s);
+        }
+    }
+
+    // ---- the campsite as a ChestGenHooks category, so Lootr can re-roll it for every player
+
+    public static final String CATEGORY = "artifacts:campsite";
+
+    /** Registers the category: one entry that, when rolled, fills the whole chest the campsite way. */
+    public static void registerCategory() {
+        ChestGenHooks info = ChestGenHooks.getInfo(CATEGORY);
+        info.addItem(new WholeCampsite());
+        info.setMin(1);
+        info.setMax(1);
+    }
+
+    /** Fills a world-gen campsite container through ChestGenHooks (so Lootr sees the category). */
+    public static void fillTagged(IInventory inv, Random rand) {
+        WeightedRandomChestContent.generateChestContents(rand, ChestGenHooks.getItems(CATEGORY, rand), inv,
+            ChestGenHooks.getCount(CATEGORY, rand));
+    }
+
+    /** A "loot entry" that writes the full campsite roll straight into the inventory being filled. */
+    static final class WholeCampsite extends WeightedRandomChestContent {
+
+        WholeCampsite() {
+            super(new ItemStack(Blocks.chest), 0, 0, 1);
+        }
+
+        @Override
+        protected ItemStack[] generateChestContent(Random random, IInventory inventory) {
+            fill(inventory, random);
+            return new ItemStack[0];
+        }
     }
 
     private static void roll(IInventory inv, Random rand, int rolls, E... entries) {
