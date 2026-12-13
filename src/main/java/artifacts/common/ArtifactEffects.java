@@ -88,6 +88,10 @@ public final class ArtifactEffects {
             artifacts.twilight.TwilightEffects.onWornTick(item, stack, player);
             return;
         }
+        if (artifacts.boss.BossArtifacts.isBossArtifact(item)) {
+            artifacts.boss.BossEffects.onWornTick(item, stack, player);
+            return;
+        }
         boolean server = !player.worldObj.isRemote;
         int age = player.ticksExisted;
 

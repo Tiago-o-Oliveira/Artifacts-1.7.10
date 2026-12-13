@@ -1,6 +1,5 @@
 package artifacts.twilight;
 
-import java.lang.reflect.Method;
 import java.util.List;
 import java.util.UUID;
 
@@ -12,7 +11,6 @@ import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.ai.attributes.IAttribute;
 import net.minecraft.entity.ai.attributes.IAttributeInstance;
-import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.EntityGhast;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.passive.EntityTameable;
@@ -25,9 +23,7 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.WorldServer;
-import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import artifacts.ModConfig;
@@ -240,43 +236,5 @@ public final class TwilightEffects {
             ((WorldServer) player.worldObj).func_147487_a(name, player.posX, player.posY + 1.0, player.posZ, count,
                 0.4, 0.6, 0.4, 0.05);
         }
-    }
-
-    // ------------------------------------------------------------------ boss drops
-
-    @SubscribeEvent(priority = EventPriority.LOW)
-    public void onLivingDrops(LivingDropsEvent event) {
-        EntityLivingBase boss = event.entityLiving;
-        if (boss.worldObj.isRemote) return;
-        ItemBaubleArtifact item = TwilightArtifacts.BOSS_DROPS.get(boss.getClass().getName());
-        if (item == null) return;
-        Entity killer = event.source.getEntity();
-        if (!(killer instanceof EntityPlayer)) return;
-        if (killer instanceof FakePlayer && !ModConfig.twilightFakePlayerDrops) return;
-        if (isShadowClone(boss) || otherPhantomsAlive(boss)) return;
-        if (boss.worldObj.rand.nextDouble() >= ModConfig.twilightDropChance) return;
-        EntityItem drop = new EntityItem(boss.worldObj, boss.posX, boss.posY + 0.5, boss.posZ, new ItemStack(item));
-        drop.delayBeforeCanPickup = 10;
-        event.drops.add(drop);
-    }
-
-    /** The Lich's shadow clones are Liches too; only the real one counts. */
-    private static boolean isShadowClone(EntityLivingBase e) {
-        try {
-            Method m = e.getClass().getMethod("isShadowClone");
-            return Boolean.TRUE.equals(m.invoke(e));
-        } catch (Throwable t) {
-            return false;
-        }
-    }
-
-    /** The six Knight Phantoms are one boss: only the last one standing drops the gauntlet. */
-    private static boolean otherPhantomsAlive(EntityLivingBase e) {
-        if (!e.getClass().getSimpleName().equals("EntityTFKnightPhantom")) return false;
-        List<?> near = e.worldObj.getEntitiesWithinAABB(e.getClass(), e.boundingBox.expand(48, 24, 48));
-        for (Object o : near) {
-            if (o != e && ((EntityLivingBase) o).getHealth() > 0 && !((Entity) o).isDead) return true;
-        }
-        return false;
     }
 }

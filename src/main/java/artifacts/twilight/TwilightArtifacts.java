@@ -47,6 +47,7 @@ public final class TwilightArtifacts {
         auroraDiadem = ModItems.bauble("aurora_diadem", SlotGroup.HEAD, "dig.glass", 1.5F);
 
         String boss = "twilightforest.entity.boss.";
+        // (registered with BossDrops below, from this map)
         BOSS_DROPS.put(boss + "EntityTFNaga", nagaScaleGirdle);
         BOSS_DROPS.put(boss + "EntityTFLich", lichPhylactery);
         BOSS_DROPS.put(boss + "EntityTFMinoshroom", minoshroomHorn);
@@ -55,6 +56,10 @@ public final class TwilightArtifacts {
         BOSS_DROPS.put(boss + "EntityTFUrGhast", urGhastTear);
         BOSS_DROPS.put(boss + "EntityTFYetiAlpha", yetiFurBoots);
         BOSS_DROPS.put(boss + "EntityTFSnowQueen", auroraDiadem);
+        for (Map.Entry<String, ItemBaubleArtifact> e : BOSS_DROPS.entrySet()) {
+            artifacts.boss.BossDrops.register(e.getKey(), e.getValue(), () -> ModConfig.twilightDropChance,
+                () -> ModConfig.twilightFakePlayerDrops);
+        }
     }
 
     public static boolean isTwilight(ItemBaubleArtifact item) {

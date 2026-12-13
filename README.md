@@ -38,6 +38,21 @@ When Twilight Forest is installed, each boss drops an artifact of its own on a p
 
 All numbers, the drop chance and whether machine (fake-player) kills count are set in the `twilight` section of the config. Only the real Lich drops its phylactery (not its shadow clones), and only the last Knight Phantom drops the gauntlet.
 
+## Thaumcraft and Witchery boss artifacts
+
+The same idea for the bosses of Thaumcraft and Witchery. Each set only exists when its mod is installed, and each can be turned off in the `bosses` section of the config, together with the drop chance, fake-player kills and all the numbers below.
+
+| Boss | Artifact | Slot | Effect |
+|---|---|---|---|
+| Eldritch Warden (Thaumcraft) | Eye of the Warden | necklace | Immune to Wither and Blindness; monsters that hit you get Weakness II for 4 s |
+| Eldritch Golem (Thaumcraft) | Eldritch Golem Core | belt | 15% less damage taken, +50% knockback resistance |
+| Crimson Praetor (Thaumcraft) | Crimson Praetor's Crest | head | Each kill grants Strength I and Regeneration I for 5 s |
+| Taint Tendril giant (Thaumcraft) | Taint Tendril | hands | Melee hits poison the target (Poison II, 3 s); immune to poison |
+| Lilith (Witchery) | Lilith's Pact | charm | Cheats death once every 10 min: back to 4 hearts with fire resistance |
+| Death (Witchery) | Reaper's Cowl | head | Undead ignore you until you hit them; +30% damage to undead |
+| Horned Huntsman (Witchery) | Huntsman's Horn | charm | +40% projectile damage; Speed I while holding a bow |
+| Baba Yaga (Witchery) | Baba Yaga's Knot | belt | When a hit takes you below 25% health, teleports you up to 16 blocks away (60 s cooldown) |
+
 ## Building
 
 Uses the GTNH RetroFuturaGradle template: run `./gradlew build`. GitHub Actions builds every push and pull request (the jar is attached to the run), and a version tag publishes a GitHub release.
