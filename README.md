@@ -53,6 +53,10 @@ The same idea for the bosses of Thaumcraft and Witchery. Each set only exists wh
 | Horned Huntsman (Witchery) | Huntsman's Horn | charm | +40% projectile damage; Speed I while holding a bow |
 | Baba Yaga (Witchery) | Baba Yaga's Knot | belt | When a hit takes you below 25% health, teleports you up to 16 blocks away (60 s cooldown) |
 
+## Thaumcraft aspects
+
+With Thaumcraft installed, every artifact (including the boss sets) has its own aspects, so it can be scanned and broken down in the Alchemical Furnace. Turn this off with `thaumcraft.aspects` in the config.
+
 ## Building
 
 Uses the GTNH RetroFuturaGradle template: run `./gradlew build`. GitHub Actions builds every push and pull request (the jar is attached to the run), and a version tag publishes a GitHub release.

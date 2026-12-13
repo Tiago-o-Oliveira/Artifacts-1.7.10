@@ -19,6 +19,7 @@ import artifacts.network.Network;
 import artifacts.world.CampsiteGenerator;
 import baubles.api.expanded.BaubleExpandedSlots;
 import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -101,6 +102,9 @@ public class Artifacts {
             } catch (Throwable t) {
                 LOG.warn("Could not find the nether fortress chest loot; artifacts won't be added to it", t);
             }
+        }
+        if (ModConfig.thaumcraftAspects && Loader.isModLoaded("Thaumcraft")) {
+            artifacts.compat.ThaumcraftAspects.register();
         }
         proxy.postInit();
     }
