@@ -104,3 +104,23 @@ item.artifacts.phantom_gauntlet.tooltip=Melee attacks grow stronger with every h
 item.artifacts.ur_ghast_tear.tooltip=Fireballs can't hurt you; those who hurt you catch fire
 item.artifacts.yeti_fur_boots.tooltip=Immune to slowness, faster on snow and ice, attackers are slowed
 item.artifacts.aurora_diadem.tooltip=Night vision; a frost shell blocks one hit, then slowly re-forms
+
+# Thaumcraft boss artifacts (only present with Thaumcraft installed)
+item.artifacts.warden_eye.name=Eye of the Warden
+item.artifacts.eldritch_core.name=Eldritch Golem Core
+item.artifacts.praetor_crest.name=Crimson Praetor's Crest
+item.artifacts.taint_tendril.name=Taint Tendril
+item.artifacts.warden_eye.tooltip=Immune to Wither and Blindness; monsters that hit you are weakened
+item.artifacts.eldritch_core.tooltip=Reduces damage taken and resists knockback
+item.artifacts.praetor_crest.tooltip=Each kill grants Strength and Regeneration for a few seconds
+item.artifacts.taint_tendril.tooltip=Melee attacks poison the target; you are immune to poison
+
+# Witchery boss artifacts (only present with Witchery installed)
+item.artifacts.lilith_pact.name=Lilith's Pact
+item.artifacts.reaper_cowl.name=Reaper's Cowl
+item.artifacts.huntsman_horn.name=Huntsman's Horn
+item.artifacts.yaga_knot.name=Baba Yaga's Knot
+item.artifacts.lilith_pact.tooltip=Once in a while, saves you from death and wreathes you in fire resistance
+item.artifacts.reaper_cowl.tooltip=Undead ignore you until you strike them; deal more damage to undead
+item.artifacts.huntsman_horn.tooltip=Projectiles hit harder; you move faster with a bow in hand
+item.artifacts.yaga_knot.tooltip=When badly hurt, whisks you a short distance away

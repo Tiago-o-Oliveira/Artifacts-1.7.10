@@ -102,3 +102,23 @@ item.artifacts.phantom_gauntlet.tooltip=Ataques corpo a corpo ficam mais fortes 
 item.artifacts.ur_ghast_tear.tooltip=Bolas de fogo não te ferem; quem te ferir pega fogo
 item.artifacts.yeti_fur_boots.tooltip=Imune a lentidão, mais rápido na neve e no gelo, atacantes ficam lentos
 item.artifacts.aurora_diadem.tooltip=Visão noturna; uma carapaça de gelo bloqueia um golpe e depois se refaz
+
+# Artefatos dos chefes do Thaumcraft (só existem com o Thaumcraft instalado)
+item.artifacts.warden_eye.name=Olho do Guardião
+item.artifacts.eldritch_core.name=Núcleo do Golem Eldritch
+item.artifacts.praetor_crest.name=Crista do Pretor Carmesim
+item.artifacts.taint_tendril.name=Tentáculo da Corrupção
+item.artifacts.warden_eye.tooltip=Imune a Wither e Cegueira; monstros que te atacam ficam fracos
+item.artifacts.eldritch_core.tooltip=Reduz o dano recebido e resiste a repulsão
+item.artifacts.praetor_crest.tooltip=Cada abate concede Força e Regeneração por alguns segundos
+item.artifacts.taint_tendril.tooltip=Ataques corpo a corpo envenenam o alvo; você é imune a veneno
+
+# Artefatos dos chefes do Witchery (só existem com o Witchery instalado)
+item.artifacts.lilith_pact.name=Pacto de Lilith
+item.artifacts.reaper_cowl.name=Capuz do Ceifador
+item.artifacts.huntsman_horn.name=Trompa do Caçador
+item.artifacts.yaga_knot.name=Nó de Baba Yaga
+item.artifacts.lilith_pact.tooltip=De tempos em tempos, te salva da morte e te dá resistência ao fogo
+item.artifacts.reaper_cowl.tooltip=Mortos-vivos te ignoram até você atacá-los; causa mais dano a mortos-vivos
+item.artifacts.huntsman_horn.tooltip=Projéteis causam mais dano; você corre mais rápido com um arco na mão
+item.artifacts.yaga_knot.tooltip=Quando muito ferido, te leva para longe num piscar de olhos

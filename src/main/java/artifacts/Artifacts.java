@@ -33,7 +33,7 @@ import cpw.mods.fml.relauncher.ReflectionHelper;
     name = "Artifacts",
     version = Tags.VERSION,
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "required-after:Baubles;after:etfuturum;after:lootr;after:TwilightForest")
+    dependencies = "required-after:Baubles;after:etfuturum;after:lootr;after:TwilightForest;after:Thaumcraft;after:witchery")
 public class Artifacts {
 
     public static final String MODID = "artifacts";
@@ -66,6 +66,7 @@ public class Artifacts {
 
         ModItems.register();
         artifacts.twilight.TwilightArtifacts.register();
+        artifacts.boss.BossArtifacts.register();
         EntityRegistry.registerModEntity(EntityMimic.class, "mimic", 0, this, 64, 3, true);
         proxy.preInit();
     }
@@ -75,6 +76,11 @@ public class Artifacts {
         Network.register();
         MinecraftForge.EVENT_BUS.register(ArtifactEffects.INSTANCE);
         FMLCommonHandler.instance().bus().register(ArtifactEffects.INSTANCE);
+        if (artifacts.boss.BossDrops.any()) MinecraftForge.EVENT_BUS.register(artifacts.boss.BossDrops.INSTANCE);
+        if (artifacts.boss.BossArtifacts.thaumcraft() || artifacts.boss.BossArtifacts.witchery()) {
+            MinecraftForge.EVENT_BUS.register(artifacts.boss.BossEffects.INSTANCE);
+            FMLCommonHandler.instance().bus().register(artifacts.boss.BossEffects.INSTANCE);
+        }
         if (artifacts.twilight.TwilightArtifacts.active()) {
             MinecraftForge.EVENT_BUS.register(artifacts.twilight.TwilightEffects.INSTANCE);
             FMLCommonHandler.instance().bus().register(artifacts.twilight.TwilightEffects.INSTANCE);

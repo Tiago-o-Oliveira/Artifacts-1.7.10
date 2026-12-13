@@ -95,6 +95,16 @@ public final class ModConfig {
     public static final String[] TWILIGHT_ITEMS = { "naga_scale_girdle", "lich_phylactery", "minoshroom_horn",
         "hydra_heart", "phantom_gauntlet", "ur_ghast_tear", "yeti_fur_boots", "aurora_diadem" };
 
+    /** Thaumcraft and Witchery boss artifacts; each set only registered when its mod is installed. */
+    public static final String[] THAUMCRAFT_ITEMS = { "warden_eye", "eldritch_core", "praetor_crest", "taint_tendril" };
+    public static final String[] WITCHERY_ITEMS = { "lilith_pact", "reaper_cowl", "huntsman_horn", "yaga_knot" };
+
+    public static boolean thaumcraftBossEnabled = true, witcheryBossEnabled = true, bossFakePlayerDrops = false;
+    public static double bossDropChance = 1.0, eldritchCoreReduction = 0.15, reaperUndeadBonus = 0.3,
+        huntsmanProjectileBonus = 0.4;
+    public static int praetorSeconds = 5, lilithCooldownSeconds = 600, lilithHealth = 8, yagaCooldownSeconds = 60,
+        yagaRange = 16;
+
     public static boolean twilightEnabled = true, twilightFakePlayerDrops = false;
     public static double twilightDropChance = 1.0;
     public static int lichShieldHearts = 4, lichShieldSeconds = 30, lichCombatSeconds = 5, auroraShellSeconds = 20,
@@ -149,6 +159,23 @@ public final class ModConfig {
             durability.put(item, c.getInt(item, d, 0, 0, Short.MAX_VALUE, ""));
         }
         for (String item : TWILIGHT_ITEMS) durability.put(item, c.getInt(item, d, 0, 0, Short.MAX_VALUE, ""));
+        for (String item : THAUMCRAFT_ITEMS) durability.put(item, c.getInt(item, d, 0, 0, Short.MAX_VALUE, ""));
+        for (String item : WITCHERY_ITEMS) durability.put(item, c.getInt(item, d, 0, 0, Short.MAX_VALUE, ""));
+
+        String bs = "bosses";
+        c.addCustomCategoryComment(bs, "Artifacts dropped by Thaumcraft and Witchery bosses. Each set only exists when its mod is installed.");
+        thaumcraftBossEnabled = c.getBoolean("thaumcraft", bs, true, "Add the Thaumcraft boss artifacts (needs a restart; removing them from a world deletes them)");
+        witcheryBossEnabled = c.getBoolean("witchery", bs, true, "Add the Witchery boss artifacts (needs a restart; removing them from a world deletes them)");
+        bossDropChance = c.getFloat("dropChance", bs, 1.0F, 0, 1, "Chance a boss drops its artifact when a player kills it");
+        bossFakePlayerDrops = c.getBoolean("fakePlayerDrops", bs, false, "Also drop when a fake player (machine) gets the kill");
+        eldritchCoreReduction = c.getFloat("eldritchCoreReduction", bs, 0.15F, 0, 0.9F, "Eldritch Golem Core: fraction of incoming damage removed");
+        praetorSeconds = c.getInt("praetorSeconds", bs, 5, 1, 600, "Crimson Praetor's Crest: seconds of Strength I and Regeneration I per kill");
+        lilithCooldownSeconds = c.getInt("lilithCooldownSeconds", bs, 600, 10, 86400, "Lilith's Pact: seconds before it can save you again");
+        lilithHealth = c.getInt("lilithHealth", bs, 8, 1, 40, "Lilith's Pact: health (half-hearts) you are left with when it saves you");
+        reaperUndeadBonus = c.getFloat("reaperUndeadBonus", bs, 0.3F, 0, 10, "Reaper's Cowl: extra damage dealt to undead (0.3 = +30%)");
+        huntsmanProjectileBonus = c.getFloat("huntsmanProjectileBonus", bs, 0.4F, 0, 10, "Huntsman's Horn: extra projectile damage (0.4 = +40%)");
+        yagaCooldownSeconds = c.getInt("yagaCooldownSeconds", bs, 60, 1, 3600, "Baba Yaga's Knot: seconds between escapes");
+        yagaRange = c.getInt("yagaRange", bs, 16, 4, 64, "Baba Yaga's Knot: how far (blocks) the escape can take you");
 
         String tf = "twilight";
         c.addCustomCategoryComment(tf, "Artifacts dropped by Twilight Forest bosses. Only used when Twilight Forest is installed.");
