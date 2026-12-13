@@ -99,6 +99,7 @@ public final class ModConfig {
     public static final String[] THAUMCRAFT_ITEMS = { "warden_eye", "eldritch_core", "praetor_crest", "taint_tendril" };
     public static final String[] WITCHERY_ITEMS = { "lilith_pact", "reaper_cowl", "huntsman_horn", "yaga_knot" };
 
+    public static boolean thaumcraftAspects = true;
     public static boolean thaumcraftBossEnabled = true, witcheryBossEnabled = true, bossFakePlayerDrops = false;
     public static double bossDropChance = 1.0, eldritchCoreReduction = 0.15, reaperUndeadBonus = 0.3,
         huntsmanProjectileBonus = 0.4;
@@ -164,6 +165,7 @@ public final class ModConfig {
 
         String bs = "bosses";
         c.addCustomCategoryComment(bs, "Artifacts dropped by Thaumcraft and Witchery bosses. Each set only exists when its mod is installed.");
+        thaumcraftAspects = c.getBoolean("aspects", "thaumcraft", true, "Give every artifact Thaumcraft aspects, so they can be scanned and smelted in the Alchemical Furnace");
         thaumcraftBossEnabled = c.getBoolean("thaumcraft", bs, true, "Add the Thaumcraft boss artifacts (needs a restart; removing them from a world deletes them)");
         witcheryBossEnabled = c.getBoolean("witchery", bs, true, "Add the Witchery boss artifacts (needs a restart; removing them from a world deletes them)");
         bossDropChance = c.getFloat("dropChance", bs, 1.0F, 0, 1, "Chance a boss drops its artifact when a player kills it");
