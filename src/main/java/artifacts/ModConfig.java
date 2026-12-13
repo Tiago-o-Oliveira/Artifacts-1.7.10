@@ -32,7 +32,7 @@ public final class ModConfig {
     public static boolean campsiteEnabled = true;
     public static int campsiteRarity = 12, campsiteMinY = 1, campsiteMaxY = 45;
     public static double campsiteMimicChance = 0.3, campsiteOreChance = 0.25;
-    public static boolean campsiteUseEtFuturum = true;
+    public static boolean campsiteUseEtFuturum = true, campsiteLootrChests = true;
     public static Set<Integer> campsiteDimensions = new HashSet<>();
     public static Set<String> campsiteBiomeBlacklist = new HashSet<>();
 
@@ -190,6 +190,8 @@ public final class ModConfig {
         campsiteOreChance = c.getFloat("oreChance", w, 0.25F, 0, 1, "Chance of an ore vein under the campsite");
         campsiteUseEtFuturum = c.getBoolean("useEtFuturum", w, true,
             "Use Et Futurum Requiem blocks (lanterns, barrels, smokers...) in campsites when it is installed");
+        campsiteLootrChests = c.getBoolean("lootrChests", w, true,
+            "With Lootr installed, campsites use only chests (no barrels), so every container becomes a per-player Lootr chest");
         campsiteDimensions.clear();
         for (int i : c.get(w, "dimensions", new int[] { 0 }, "Dimension ids campsites generate in").getIntList()) {
             campsiteDimensions.add(i);
