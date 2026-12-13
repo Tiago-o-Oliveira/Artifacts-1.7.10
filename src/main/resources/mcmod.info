@@ -8,7 +8,7 @@
 		"mcversion": "${minecraftVersion}",
 		"url": "https://github.com/ochotonida/artifacts",
 		"updateUrl": "",
-		"authorList": ["ochotonida (original)", "1.7.10 backport"],
+		"authorList": ["ochotonida (original)", "Claude (Anthropic) (1.7.10 backport)"],
 		"credits": "Original Artifacts by ochotonida and contributors, MIT licensed. Integrates with GTNH Baubles Expanded.",
 		"logoFile": "",
 		"screenshots": [],

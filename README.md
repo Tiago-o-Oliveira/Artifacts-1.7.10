@@ -1,6 +1,6 @@
 # Artifacts for Minecraft 1.7.10 (GTNH environment)
 
-Unofficial backport of [Artifacts](https://github.com/ochotonida/artifacts) by ochotonida (MIT), based on the 1.16 branch.
+Unofficial backport of [Artifacts](https://github.com/ochotonida/artifacts) by ochotonida (MIT), based on the 1.16 branch. Backported to 1.7.10 by Claude (Anthropic) for Tiago Oliveira's modpack.
 
 * Requires **Baubles Expanded (GTNH build)**. Artifacts are worn in Baubles Expanded slots:
   head -> `head`, necklaces -> `amulet`, belts -> `belt`, gloves -> `gauntlet` (2 slots), shoes -> new `feet` type,
@@ -37,3 +37,11 @@ When Twilight Forest is installed, each boss drops an artifact of its own on a p
 | Snow Queen | Aurora Diadem | head | Night vision; a frost shell blocks one hit from a mob or projectile, then re-forms after 20 s |
 
 All numbers, the drop chance and whether machine (fake-player) kills count are set in the `twilight` section of the config. Only the real Lich drops its phylactery (not its shadow clones), and only the last Knight Phantom drops the gauntlet.
+
+## Building
+
+Uses the GTNH RetroFuturaGradle template: run `./gradlew build`. GitHub Actions builds every push and pull request (the jar is attached to the run), and a version tag publishes a GitHub release.
+
+## License
+
+MIT, the same as the original Artifacts (see `LICENSE`). The textures of the Twilight Forest artifacts are new; four of them are recoloured from Artifacts' own sprites.
