@@ -84,3 +84,21 @@ artifacts.subtitles.entity.mimic.hurt=Mímico ferido
 artifacts.subtitles.entity.mimic.death=Mímico morrendo
 artifacts.subtitles.item.whoopee_cushion.fart=Peido
 artifacts.server.everlasting_foods.use_duration=Duração do uso
+
+# Artefatos dos chefes da Twilight Forest (só existem com a Twilight Forest instalada)
+item.artifacts.naga_scale_girdle.name=Cinturão de Escamas da Naga
+item.artifacts.lich_phylactery.name=Filactério do Lich
+item.artifacts.minoshroom_horn.name=Chifre do Minoshroom
+item.artifacts.hydra_heart.name=Coração da Hidra
+item.artifacts.phantom_gauntlet.name=Manopla Fantasma
+item.artifacts.ur_ghast_tear.name=Lágrima do Ur-Ghast
+item.artifacts.yeti_fur_boots.name=Botas de Pelo de Yeti
+item.artifacts.aurora_diadem.name=Diadema da Aurora
+item.artifacts.naga_scale_girdle.tooltip=Correr te torna inabalável e arremessa as criaturas no caminho
+item.artifacts.lich_phylactery.tooltip=Gera corações de escudo aos poucos fora de combate
+item.artifacts.minoshroom_horn.tooltip=Ataques correndo causam mais dano e arremessam o alvo
+item.artifacts.hydra_heart.tooltip=Regenera quando você está muito ferido e reduz pela metade o dano de fogo
+item.artifacts.phantom_gauntlet.tooltip=Ataques corpo a corpo ficam mais fortes a cada criatura hostil por perto
+item.artifacts.ur_ghast_tear.tooltip=Bolas de fogo não te ferem; quem te ferir pega fogo
+item.artifacts.yeti_fur_boots.tooltip=Imune a lentidão, mais rápido na neve e no gelo, atacantes ficam lentos
+item.artifacts.aurora_diadem.tooltip=Visão noturna; uma carapaça de gelo bloqueia um golpe e depois se refaz

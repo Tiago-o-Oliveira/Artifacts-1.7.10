@@ -103,7 +103,7 @@ public final class ModItems {
         whoopeeCushion = bauble("whoopee_cushion", SlotGroup.CURIO, "artifacts:item.whoopee_cushion.fart", 1);
     }
 
-    private static ItemBaubleArtifact bauble(String name, SlotGroup group, String sound, float pitch) {
+    public static ItemBaubleArtifact bauble(String name, SlotGroup group, String sound, float pitch) {
         ItemBaubleArtifact item = reg(name, new ItemBaubleArtifact(name, group, sound, pitch));
         BAUBLES.add(item);
         return item;

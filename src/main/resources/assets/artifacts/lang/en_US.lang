@@ -86,3 +86,21 @@ artifacts.subtitles.item.whoopee_cushion.fart=Fart
 artifacts.server.everlasting_foods.use_duration=Use duration
 slot.feet=Feet
 artifacts.slot.tooltip=Slot: %s
+
+# Twilight Forest boss artifacts (only present with Twilight Forest installed)
+item.artifacts.naga_scale_girdle.name=Naga Scale Girdle
+item.artifacts.lich_phylactery.name=Lich Phylactery
+item.artifacts.minoshroom_horn.name=Minoshroom Horn
+item.artifacts.hydra_heart.name=Hydra Heart
+item.artifacts.phantom_gauntlet.name=Phantom Gauntlet
+item.artifacts.ur_ghast_tear.name=Ur-Ghast Tear
+item.artifacts.yeti_fur_boots.name=Yeti Fur Boots
+item.artifacts.aurora_diadem.name=Aurora Diadem
+item.artifacts.naga_scale_girdle.tooltip=Sprinting makes you immovable and rams mobs aside
+item.artifacts.lich_phylactery.tooltip=Slowly grows shield hearts while you are out of combat
+item.artifacts.minoshroom_horn.tooltip=Sprinting attacks hit harder and toss the target
+item.artifacts.hydra_heart.tooltip=Regenerates you when badly hurt and halves fire damage
+item.artifacts.phantom_gauntlet.tooltip=Melee attacks grow stronger with every hostile mob nearby
+item.artifacts.ur_ghast_tear.tooltip=Fireballs can't hurt you; those who hurt you catch fire
+item.artifacts.yeti_fur_boots.tooltip=Immune to slowness, faster on snow and ice, attackers are slowed
+item.artifacts.aurora_diadem.tooltip=Night vision; a frost shell blocks one hit, then slowly re-forms

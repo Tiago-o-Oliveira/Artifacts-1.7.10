@@ -84,6 +84,10 @@ public final class ArtifactEffects {
     /** Called by Baubles every tick, on both sides, for each worn artifact. */
     public static void onWornTick(ItemBaubleArtifact item, ItemStack stack, EntityPlayer player) {
         if (item.isCosmetic()) return;
+        if (artifacts.twilight.TwilightArtifacts.isTwilight(item)) {
+            artifacts.twilight.TwilightEffects.onWornTick(item, stack, player);
+            return;
+        }
         boolean server = !player.worldObj.isRemote;
         int age = player.ticksExisted;
 

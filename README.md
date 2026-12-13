@@ -20,3 +20,20 @@ including the YUNG backports' categories), everlasting beef from cows, worn mode
 * Villager Hat halves emerald prices (configurable) instead of raising reputation.
 * Campsite "campfires" are torches; there is no slow falling effect, the umbrella reduces gravity directly.
 * No cooldown overlay: everlasting food shows its cooldown as a durability bar.
+
+## Twilight Forest boss artifacts (0.2.0)
+
+When Twilight Forest is installed, each boss drops an artifact of its own on a player kill. These are original designs for this port, inspired by Reliquified Twilight Forest; none of that mod's code or art is used. Without Twilight Forest the items don't exist.
+
+| Boss | Artifact | Slot | Effect |
+|---|---|---|---|
+| Naga | Naga Scale Girdle | belt | While sprinting: no knockback, and running into mobs damages them and throws them aside |
+| Lich | Lich Phylactery | necklace | Out of combat (5 s), grows one shield heart every 30 s, up to 4 |
+| Minoshroom | Minoshroom Horn | charm | Sprinting melee hits deal ×1.5 damage and toss the target |
+| Hydra | Hydra Heart | charm | Regeneration II below 30% health; fire damage halved |
+| Knight Phantoms (the last one) | Phantom Gauntlet | hands | +1 melee damage per hostile mob within 6 blocks, up to +4 |
+| Ur-Ghast | Ur-Ghast Tear | charm | Immune to fireballs and ghast explosions; attackers catch fire |
+| Alpha Yeti | Yeti Fur Boots | feet | Immune to Slowness, 30% faster on snow and ice, attackers get Slowness II |
+| Snow Queen | Aurora Diadem | head | Night vision; a frost shell blocks one hit from a mob or projectile, then re-forms after 20 s |
+
+All numbers, the drop chance and whether machine (fake-player) kills count are set in the `twilight` section of the config. Only the real Lich drops its phylactery (not its shadow clones), and only the last Knight Phantom drops the gauntlet.

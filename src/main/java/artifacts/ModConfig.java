@@ -91,6 +91,17 @@ public final class ModConfig {
         "vampiric_glove", "golden_hook", "aqua_dashers", "bunny_hoppers", "kitty_slippers", "running_shoes",
         "steadfast_spikes", "flippers", "whoopee_cushion", "umbrella", "everlasting_beef", "eternal_steak" };
 
+    /** Twilight Forest boss artifacts; only registered when Twilight Forest is installed. */
+    public static final String[] TWILIGHT_ITEMS = { "naga_scale_girdle", "lich_phylactery", "minoshroom_horn",
+        "hydra_heart", "phantom_gauntlet", "ur_ghast_tear", "yeti_fur_boots", "aurora_diadem" };
+
+    public static boolean twilightEnabled = true, twilightFakePlayerDrops = false;
+    public static double twilightDropChance = 1.0;
+    public static int lichShieldHearts = 4, lichShieldSeconds = 30, lichCombatSeconds = 5, auroraShellSeconds = 20,
+        phantomMaxBonus = 4;
+    public static double nagaRamDamage = 3, minoshroomChargeMultiplier = 1.5, hydraHealthFraction = 0.3,
+        yetiIceSpeed = 0.3;
+
     /** Default per-container loot injections, converted from Artifacts 1.16's inject loot tables. */
     public static final String[] DEFAULT_INJECTIONS = {
         // abandoned_mineshaft (0.30)
@@ -137,6 +148,22 @@ public final class ModConfig {
             if (item.equals("umbrella") || item.equals("everlasting_beef") || item.equals("eternal_steak")) continue;
             durability.put(item, c.getInt(item, d, 0, 0, Short.MAX_VALUE, ""));
         }
+        for (String item : TWILIGHT_ITEMS) durability.put(item, c.getInt(item, d, 0, 0, Short.MAX_VALUE, ""));
+
+        String tf = "twilight";
+        c.addCustomCategoryComment(tf, "Artifacts dropped by Twilight Forest bosses. Only used when Twilight Forest is installed.");
+        twilightEnabled = c.getBoolean("enabled", tf, true, "Add the Twilight Forest boss artifacts (needs a restart; removing them from a world deletes them)");
+        twilightDropChance = c.getFloat("dropChance", tf, 1.0F, 0, 1, "Chance a boss drops its artifact when a player kills it");
+        twilightFakePlayerDrops = c.getBoolean("fakePlayerDrops", tf, false, "Also drop when a fake player (machine) gets the kill");
+        nagaRamDamage = c.getFloat("nagaRamDamage", tf, 3, 0, 100, "Naga Scale Girdle: damage dealt by running into a mob");
+        lichShieldHearts = c.getInt("lichShieldHearts", tf, 4, 1, 20, "Lich Phylactery: most shield hearts it builds up");
+        lichShieldSeconds = c.getInt("lichShieldSeconds", tf, 30, 1, 3600, "Lich Phylactery: seconds per shield heart");
+        lichCombatSeconds = c.getInt("lichCombatSeconds", tf, 5, 0, 600, "Lich Phylactery: seconds without taking damage before shields regrow");
+        minoshroomChargeMultiplier = c.getFloat("minoshroomChargeMultiplier", tf, 1.5F, 1, 10, "Minoshroom Horn: damage multiplier for sprinting hits");
+        hydraHealthFraction = c.getFloat("hydraHealthFraction", tf, 0.3F, 0, 1, "Hydra Heart: health fraction below which Regeneration II applies");
+        phantomMaxBonus = c.getInt("phantomMaxBonus", tf, 4, 0, 100, "Phantom Gauntlet: most bonus damage from nearby hostile mobs (+1 each)");
+        yetiIceSpeed = c.getFloat("yetiIceSpeed", tf, 0.3F, 0, 5, "Yeti Fur Boots: extra speed on snow and ice (0.3 = +30%)");
+        auroraShellSeconds = c.getInt("auroraShellSeconds", tf, 20, 1, 3600, "Aurora Diadem: seconds for the frost shell to re-form");
 
         String s = "slots";
         c.addCustomCategoryComment(s,
